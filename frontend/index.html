@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Job Intelligence</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Career research, made practical</p>
+        <h1>AI-Powered Job &amp; Skill Intelligence</h1>
+        <p class="intro">Discover which skills employers ask for and prepare your next learning steps.</p>
+      </header>
+
+      <section class="profile-card" aria-labelledby="profile-heading">
+        <div>
+          <p class="eyebrow">Your profile</p>
+          <h2 id="profile-heading">Add your skills</h2>
+          <p>Enter skills yourself or extract them locally from a PDF or DOCX resume.</p>
+        </div>
+        <form id="profile-form" class="profile-form">
+          <input id="profile-name" type="text" placeholder="Your name (optional)" />
+          <input id="target-role" type="text" placeholder="Target role, e.g. Python Developer" required />
+          <button type="submit">Create profile</button>
+        </form>
+        <div id="profile-tools" class="profile-tools" hidden>
+          <form id="manual-skills-form">
+            <label for="manual-skills">Skills (comma separated)</label>
+            <div class="search-row">
+              <input id="manual-skills" type="text" placeholder="Python, SQL, Git" />
+              <button type="submit">Add skills</button>
+            </div>
+          </form>
+          <form id="resume-form">
+            <label for="resume-file">Resume (PDF or DOCX, max 5 MB)</label>
+            <div class="search-row">
+              <input id="resume-file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+              <button type="submit">Upload resume</button>
+            </div>
+          </form>
+        </div>
+        <p id="profile-message" class="form-message" aria-live="polite">Create a profile to begin.</p>
+        <div id="user-skills" class="user-skills" hidden>
+          <h3>Your skills</h3>
+          <ul id="user-skills-list"></ul>
+        </div>
+      </section>
+
+      <section class="search-card" aria-labelledby="search-heading">
+        <h2 id="search-heading">Explore a role</h2>
+        <p>Search current job pages and save their available content for later analysis.</p>
+        <form id="role-form">
+          <label for="role-input">Target job role</label>
+          <div class="search-row">
+            <input id="role-input" type="text" placeholder="e.g. Python Developer Fresher" required />
+            <button id="search-button" type="submit">Find job pages</button>
+          </div>
+        </form>
+        <p id="form-message" class="form-message" aria-live="polite">Enter a role to search with Exa.</p>
+      </section>
+
+      <section id="results-section" class="results-card" hidden aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">Latest search</p>
+            <h2 id="results-title">Saved job pages</h2>
+          </div>
+          <p id="results-summary"></p>
+        </div>
+        <div id="job-results" class="job-results"></div>
+      </section>
+
+      <section id="analytics-section" class="analytics-section" hidden aria-live="polite">
+        <div class="analytics-heading">
+          <div>
+            <p class="eyebrow">Market intelligence</p>
+            <h2>Demand for this search</h2>
+          </div>
+          <p id="analytics-caption">Based on unique saved job pages.</p>
+        </div>
+        <div id="metric-grid" class="metric-grid"></div>
+        <div class="analytics-grid">
+          <article class="analytics-panel">
+            <h3>Top demanded skills</h3>
+            <div id="skill-chart" class="skill-chart"></div>
+          </article>
+          <article class="analytics-panel">
+            <h3>Top companies</h3>
+            <ol id="company-list" class="ranking-list"></ol>
+            <h3 class="secondary-heading">Top locations</h3>
+            <ol id="location-list" class="ranking-list"></ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="gap-card" aria-labelledby="gap-heading">
+        <div class="analytics-heading">
+          <div>
+            <p class="eyebrow">Skill gap analysis</p>
+            <h2 id="gap-heading">Your role-specific learning plan</h2>
+          </div>
+        </div>
+        <form id="gap-form" class="gap-form">
+          <input id="gap-profile-id" type="number" min="1" placeholder="Profile ID" required />
+          <input id="gap-search-run-id" type="number" min="1" placeholder="Search run ID" required />
+          <button type="submit">Analyze skill gap</button>
+        </form>
+        <p id="gap-message" class="form-message" aria-live="polite">Create a profile and complete a job search first.</p>
+        <div id="gap-results" hidden>
+          <div class="match-score"><span>Match score</span><strong id="match-score">0%</strong></div>
+          <div class="gap-grid">
+            <article><h3>Matched skills</h3><ul id="matched-skills" class="simple-list"></ul></article>
+            <article><h3>Missing skills</h3><ul id="missing-skills" class="simple-list"></ul></article>
+          </div>
+          <h3>Recommended learning order</h3>
+          <ol id="recommendation-list" class="recommendation-list"></ol>
+        </div>
+      </section>
+
+      <section class="status-grid" aria-label="Application status">
+        <article class="status-card">
+          <span class="status-dot" id="api-status-dot"></span>
+          <p class="card-label">Backend API</p>
+          <h2 id="api-status">Checking…</h2>
+          <p id="api-detail">Connecting to the local health endpoint.</p>
+        </article>
+        <article class="status-card">
+          <p class="card-label">Database</p>
+          <h2>SQLite ready</h2>
+          <p>Core data tables are initialized when the API starts.</p>
+        </article>
+        <article class="status-card">
+          <p class="card-label">Project status</p>
+          <h2>MVP complete</h2>
+          <p>Job discovery, market intelligence, profile skills, resume extraction, and skill-gap analysis are available locally.</p>
+        </article>
+      </section>
+    </main>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
